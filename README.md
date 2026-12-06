@@ -69,6 +69,58 @@ the lines of <code>user.js</code> have the types of shapes for the tabs, choose 
     <td width="50px">true</td></tr>
 </table></ul>
 
+## Browser Icon / Icono del navegador
+
+<p><b>(ES)</b> Floorp 12.17+ trae un selector de iconos del navegador (<b>Configuración → Apariencia → Icono del navegador</b>), pero la lista de iconos está escrita dentro del navegador, así que un tema <code>userChrome</code> no puede añadir entradas a ella. El tema incluye el artwork en GX para que lo apliques tú mismo. <b>(EN)</b> Floorp 12.17+ ships a browser-icon picker (<b>Settings → Appearance → Browser icon</b>), but the list of icons lives inside the browser, so a <code>userChrome</code> theme cannot add entries to it. The theme ships the GX artwork so you can apply it yourself.</p>
+
+<ul>
+<li><code>chrome/icons/Floorp-GX-favicon.ico</code> - the Windows shortcut icon, 16/24/32/48/64/128/256 px. <b>(ES)</b> Icono de los accesos directos de Windows.</li>
+<li><code>chrome/icons/floorp-gx-1024.png</code> - the 1024x1024 master artwork, the same format Floorp's picker uses. <b>(ES)</b> Arte maestro en 1024x1024, el mismo formato que usa el selector de Floorp.</li>
+</ul>
+
+<p><b>(ES) 1. A mano.</b> Copia la carpeta <code>chrome</code> a tu perfil (si no lo hiciste ya) y luego: clic derecho en el acceso directo de Floorp (Escritorio, Menú Inicio o el icono anclado a la barra de tareas: clic derecho en el ancla → clic derecho en Floorp) → <b>Propiedades</b> → pestaña <b>Acceso directo</b> → <b>Cambiar icono…</b> → <b>Examinar…</b> → elige <code>chrome\icons\Floorp-GX-favicon.ico</code> dentro de tu perfil → Aceptar → Aplicar.</p>
+
+<p><b>(EN) 1. By hand.</b> Copy the <code>chrome</code> folder to your profile (if you have not done that yet), then: right-click the Floorp shortcut (Desktop, Start menu, or the pinned taskbar icon: right-click the pin → right-click Floorp) → <b>Properties</b> → <b>Shortcut</b> tab → <b>Change Icon…</b> → <b>Browse…</b> → pick <code>chrome\icons\Floorp-GX-favicon.ico</code> inside your profile → OK → Apply.</p>
+
+<p><b>(ES) 2. Con el script.</b> Copia el <code>.ico</code> dentro de tu perfil y actualiza de golpe los accesos directos del Escritorio, del Menú Inicio y de la barra de tareas:</p>
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\Set-FloorpGxIcon.ps1
+```
+
+<p><b>(EN) 2. With the script.</b> Copies the <code>.ico</code> into your profile and updates the Desktop, Start menu and taskbar shortcuts in one go:</p>
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\Set-FloorpGxIcon.ps1
+```
+
+<p>Para deshacerlo: <code>powershell -ExecutionPolicy Bypass -File tools\Set-FloorpGxIcon.ps1 -Undo</code>. <b>(EN)</b> To undo it: <code>powershell -ExecutionPolicy Bypass -File tools\Set-FloorpGxIcon.ps1 -Undo</code>.</p>
+
+<p><b>(ES) 3. Opcional: el icono dentro del selector de Floorp.</b> El script <code>Set-FloorpGxPickerIcon.ps1</code> modifica <code>browser\omni.ja</code> de la instalación de Floorp para que la entrada <b>"Floorp Asagao"</b> del selector pase a llamarse <b>"Floorp GX"</b> y muestre el artwork del tema (nombre incluido). Cierra Floorp antes de ejecutarlo:</p>
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\Set-FloorpGxPickerIcon.ps1
+```
+
+<p>Después reinicia Floorp y entra en <b>Configuración → Apariencia → Icono del navegador → Más iconos</b>, elige <b>"Floorp GX"</b> y Floorp aplicará el icono a la barra de tareas, al Escritorio, al Menú Inicio y también a la ventana y al Alt+Tab, que es la cobertura completa. Se puede deshacer con <code>-Undo</code> (deja una copia del <code>omni.ja</code> original en <code>browser\omni.ja.gx-backup</code>). Una actualización de Floorp sustituye el <code>omni.ja</code>, así que hay que volver a ejecutar el script.</p>
+
+<p><b>(ES)</b> Con solo reiniciar Floorp ya verás el icono GX en la ventana y en el Alt+Tab (la entrada <code>floorpAsagao</code> que ya tuvieras seleccionada apunta al artwork nuevo); vuelve a elegir <b>"Floorp GX"</b> en el selector para que los accesos directos también se actualicen. <b>(EN)</b> Just restarting Floorp already gives you the GX icon in the window and in Alt+Tab (the <code>floorpAsagao</code> entry you had selected now points at the new artwork); pick <b>"Floorp GX"</b> in the picker again so the shortcuts are updated too.</p>
+
+<p><b>(EN) 3. Optional: the icon inside Floorp's picker.</b> The <code>Set-FloorpGxPickerIcon.ps1</code> script edits <code>browser\omni.ja</code> in the Floorp installation so the <b>"Floorp Asagao"</b> entry of the picker is renamed <b>"Floorp GX"</b> and shows the theme artwork (name included). Close Floorp before running it:</p>
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\Set-FloorpGxPickerIcon.ps1
+```
+
+<p>Restart Floorp afterwards and go to <b>Settings → Appearance → Browser icon → More icons</b>, pick <b>"Floorp GX"</b> and Floorp applies it to the taskbar, the Desktop, the Start menu and to the window and Alt+Tab as well, which is full coverage. <code>-Undo</code> restores the original file (a copy is kept as <code>browser\omni.ja.gx-backup</code>). A Floorp update replaces <code>omni.ja</code>, so run the script again afterwards.</p>
+
+<p>Just restarting Floorp already gives you the GX icon in the window and in Alt+Tab (the <code>floorpAsagao</code> entry you had selected now points at the new artwork); pick <b>"Floorp GX"</b> in the picker again so the shortcuts are updated too.</p>
+
+<ul>
+<li>⚠ <b>(ES)</b> Todo esto es solo para Windows: el selector de iconos de Floorp no existe en macOS ni en Linux. <b>(EN)</b> All of this is Windows only: Floorp's icon picker does not exist on macOS or Linux.</li>
+<li>⚠ <b>(ES)</b> Windows guarda los iconos en caché; si no se ven al instante, desancla y vuelve a anclar el icono, o ejecuta <code>ie4uinit.exe -show</code> como administrador. <b>(EN)</b> Windows caches icons; if the new icon does not show up right away, unpin and pin it again, or run <code>ie4uinit.exe -show</code> as administrator.</li>
+</ul>
+
 ## Personalizar - Customize
 
 <b><i>Personalizaciones Varias - Various customizations</i></b>
