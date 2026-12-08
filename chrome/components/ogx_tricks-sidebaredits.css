@@ -1,0 +1,117 @@
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+   https://github.com/Godiesc/firefox-gx */
+
+/* ####################################################################################################################
+   #################################### Compact panel buttons in Floorp's 'Panel Sidebar' rail ############################
+   #################################################################################################################### */
+
+/*  Floorp draws the rail icons in two ways:
+      - a plain <img>              -> the web / static panels and the workspace buttons
+      - a '.toolbarbutton-icon'    -> the '+' button and the addons / passwords / settings buttons
+
+    The GX theme ('ogx_left-sidebar.css') sizes both at 22px and sizes the button around them at
+    36 x 32px, with 'margin: 3px 1px 6px'. That is 41px of vertical space per panel - with a full list
+    the rail runs into the bottom button box (addons / passwords / settings).
+
+    These rules shrink the button and its glyph, and tighten the gap between buttons, so more panels
+    fit. The RAIL WIDTH IS NOT TOUCHED: '--my-vertical-toolbar-width' stays at its value in
+    'ogx_root-personal.css', so the rail column, the tab strip and the window controls do not move.
+
+    Layout of one panel button (the wrapper is a flex item, so the panel's margins stay inside it):
+        wrapper height = margin-top + border + padding + margin-top(panel) + button height + margin-bottom
+        gap between two panels = margin-bottom(previous) + margin-top(next)
+
+    Current (GX)   : 3 + 32 + 6  = 41px per panel
+    Compact (here) : 2 + 26 + 4  = 32px per panel
+*/
+
+@media -moz-pref("floorp.panelSidebar.enabled") {
+
+    :root {
+        --my-panel-icon-size: 16px;        /* the glyph - 16px is also Floorp's own default */
+        --my-panel-button-height: 26px;    /* the box around it - 26px leaves 5px above and below the glyph */
+    }
+
+    /*  The button box. GX ties its height to '--my-vertical-toolbar-width' (the rail width); here it is
+        a value of its own, so shrinking the buttons does not narrow the rail.                       */
+
+    :root #panel-sidebar-select-box .panel-sidebar-panel {
+        min-height: var(--my-panel-button-height) !important;
+        margin: 2px 1px 4px !important;
+    }
+
+    /*  The glyph itself. */
+
+    :root #panel-sidebar-select-box .panel-sidebar-panel > img,
+    :root #panel-sidebar-select-box .panel-sidebar-panel > .toolbarbutton-icon {
+        width: var(--my-panel-icon-size) !important;
+        height: var(--my-panel-icon-size) !important;
+        padding: 0px !important;
+    }
+
+    /*  Optional: GX leaves 42px of empty space at the bottom of the rail. Removing it frees room for one
+        more panel, but the last items then sit flush against the bottom edge of the window.
+
+    :root #panel-sidebar-select-box {
+        padding-block-end: 0px !important;
+    }
+    */
+
+}
+
+/* ####################################################################################################################
+   #################################### Separators between groups in Floorp's 'Panel Sidebar' rail ############################
+   #################################################################################################################### */
+
+/*  Floorp 12 has no "separator" panel type, so the line is painted on the wrapper of the FIRST panel of
+    every group.
+
+    Floorp renders one 'div.panel-sidebar-button-wrapper' per panel in the rail; the panel button inside it
+    carries the stable 'data-panel-id' (the 'id' field of the entry in about:config ->
+    floorp.panelSidebar.data). So every group is addressed by the id of its FIRST panel - the line then
+    sits above that panel and the rest of the group follows below it.
+
+    The line uses the same recipe as the GX theme already uses above the workspaces block and above the
+    bottom button box: a 1px accent gradient that fades out at both ends.
+
+    To move a separator, edit the 'data-panel-id' values below. To remove one, delete its line.
+
+    Default rail order:
+      :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="default-panel-downloads"]),
+	  :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="6936ee13-5207-4c96-a04f-8bcd513ec380"]) {
+*/
+
+@media -moz-pref("floorp.panelSidebar.enabled") {
+
+    /*  Spacing around the line, with the compact button metrics above:
+        above the line = margin-bottom of the previous panel (4px) + margin-block-start here (6px) = 10px
+        below the line = padding-block-start here (8px) + margin-top of this panel (2px)       = 10px
+        a normal gap between two panels is 4px + 2px = 6px, so each group is clearly set apart.   */
+
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="default-panel-translate-google-com"]),
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="785696ed-5652-48cd-897c-dab80d6e9635"]),
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="ed95e9f2-3dac-4d88-bcdb-e59410f1b389"]),
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="727ae286-611f-43ad-8b49-d699b59a08a6"]) {
+        margin-block-start: 6px !important;
+        padding-block-start: 8px !important;
+        border-block-start: 1px solid transparent !important;
+        border-image: linear-gradient(to right, transparent 30%, var(--general-color) 30%, var(--general-color) 70%, transparent 70%) 1 !important;
+    }
+
+    /*  Optional: the line is painted on the wrapper, which GX centers in the rail ('align-items: center'),
+        so it is only as wide as the icon and its fading ends stop a little short of the rail edge. For a
+        line that spans the full rail width instead, uncomment the two rules below - the panel keeps its
+        place in the middle because its side margins become 'auto'.
+
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="default-panel-downloads"]),
+	:root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="6936ee13-5207-4c96-a04f-8bcd513ec380"]) {
+        align-self: stretch !important;
+    }
+
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="default-panel-downloads"]) > .panel-sidebar-panel,
+    :root #panel-sidebar-select-box .panel-sidebar-button-wrapper:has(> .panel-sidebar-panel[data-panel-id="6936ee13-5207-4c96-a04f-8bcd513ec380"]) > .panel-sidebar-panel {
+        margin-inline: auto !important;
+    }
+    */
+
+}
