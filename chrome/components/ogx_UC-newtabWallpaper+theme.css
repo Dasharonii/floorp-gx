@@ -43,6 +43,26 @@ https://github.com/Godiesc/firefox-gx */
     /* Dark 9 - Gray */
     @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-landscape") {
       background-image: var(--wallpaper-dark9) !important;
+	}
+	/* Dark 10 - Fuchsia (Underwave) */
+    @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-sky2") {
+      background-image: var(--wallpaper-dark10) !important;
+    }
+    /* Dark 11 - ultraviolet (Underwave) */
+    @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "starry-canyon2") {
+      background-image: var(--wallpaper-dark11) !important;
+    }
+    /* Dark 12 - Blue (Underwave) */
+    @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-mountain2") {
+      background-image: var(--wallpaper-dark12) !important;
+    }
+    /* Dark 13 - Swamp (Underwave) */
+    @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-fox-anniversary2") {
+      background-image: var(--wallpaper-dark13) !important;
+    }
+    /* Dark 14 - Gray (Underwave) */
+    @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-landscape2") {
+      background-image: var(--wallpaper-dark14) !important;
     }
     /* Light 1 - Fuchsia */
     @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "hot-air-balloons") {
@@ -141,15 +161,20 @@ https://github.com/Godiesc/firefox-gx */
   #palm-trees {            order: 7 !important;  background-image: var(--wallpaper-dark7) !important;  --general-color: var(--general-color-dark7) !important; }
   #suspension-bridge {     order: 8 !important;  background-image: var(--wallpaper-dark8) !important;  --general-color: var(--general-color-dark8) !important; }
   #dark-landscape {        order: 9 !important;  background-image: var(--wallpaper-dark9) !important;  --general-color: var(--general-color-dark9) !important; }
-  #hot-air-balloons {      order: 10 !important; background-image: var(--wallpaper-light1) !important; --general-color: var(--general-color-light1) !important; }
-  #light-panda {           order: 11 !important; background-image: var(--wallpaper-light2) !important; --general-color: var(--general-color-light2) !important; }
-  #light-fox-anniversary { order: 12 !important; background-image: var(--wallpaper-light3) !important; --general-color: var(--general-color-light3) !important; }
-  #blue-flowers {          order: 13 !important; background-image: var(--wallpaper-light4) !important; --general-color: var(--general-color-light4) !important; }
-  #light-landscape {       order: 14 !important; background-image: var(--wallpaper-light5) !important; --general-color: var(--general-color-light5) !important; }
-  #sand-dunes {            order: 15 !important; background-image: var(--wallpaper-light6) !important; --general-color: var(--general-color-light6) !important; }
-  #light-mountain {        order: 16 !important; background-image: var(--wallpaper-light7) !important; --general-color: var(--general-color-light7) !important; }
-  #light-sky {             order: 17 !important; background-image: var(--wallpaper-light8) !important; --general-color: var(--general-color-light8) !important; }
-  #light-beach {           order: 18 !important; background-image: var(--wallpaper-light9) !important; --general-color: var(--general-color-light9) !important; }
+  #dark-sky-UW {              order: 10 !important;  background-image: var(--wallpaper-dark10) !important;  --general-color: var(--general-color-dark1) !important; }
+  #starry-canyon-UW {         order: 11 !important;  background-image: var(--wallpaper-dark11) !important;  --general-color: var(--general-color-dark2) !important; }
+  #dark-mountain-UW {         order: 12 !important;  background-image: var(--wallpaper-dark12) !important;  --general-color: var(--general-color-dark3) !important; }
+  #dark-fox-anniversary-UW {  order: 13 !important;  background-image: var(--wallpaper-dark13) !important;  --general-color: var(--general-color-dark5) !important; }
+  #dark-landscape-UW {        order: 14 !important;  background-image: var(--wallpaper-dark14) !important;  --general-color: var(--general-color-dark9) !important; }
+  #hot-air-balloons {      order: 15 !important; background-image: var(--wallpaper-light1) !important; --general-color: var(--general-color-light1) !important; }
+  #light-panda {           order: 16 !important; background-image: var(--wallpaper-light2) !important; --general-color: var(--general-color-light2) !important; }
+  #light-fox-anniversary { order: 17 !important; background-image: var(--wallpaper-light3) !important; --general-color: var(--general-color-light3) !important; }
+  #blue-flowers {          order: 18 !important; background-image: var(--wallpaper-light4) !important; --general-color: var(--general-color-light4) !important; }
+  #light-landscape {       order: 19 !important; background-image: var(--wallpaper-light5) !important; --general-color: var(--general-color-light5) !important; }
+  #sand-dunes {            order: 20 !important; background-image: var(--wallpaper-light6) !important; --general-color: var(--general-color-light6) !important; }
+  #light-mountain {        order: 21 !important; background-image: var(--wallpaper-light7) !important; --general-color: var(--general-color-light7) !important; }
+  #light-sky {             order: 22 !important; background-image: var(--wallpaper-light8) !important; --general-color: var(--general-color-light8) !important; }
+  #light-beach {           order: 23 !important; background-image: var(--wallpaper-light9) !important; --general-color: var(--general-color-light9) !important; }
 
   /* Accent color indicator and style for each wallpaper \
   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
@@ -236,7 +261,12 @@ https://github.com/Godiesc/firefox-gx */
       -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-beach"),
       -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "palm-trees"),
       -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "suspension-bridge"),
-      -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-landscape") {
+      -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-landscape"),
+	  -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-sky-UW"),
+      -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "starry-canyon-UW"),
+      -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-mountain-UW"),
+      -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-fox-anniversary-UW"), 
+	  -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "dark-landscape-UW") {
 
         /* Remove wallpaper applied in newtab background */
         .activity-stream {
@@ -328,6 +358,42 @@ https://github.com/Godiesc/firefox-gx */
         --lwt-sidebar-highlight-background-color: var(--general-color-dark9) !important;  /* General color */
         --newtab-background-color: #141414 !important;                                    /* Newtab background color */
         .darkWallpaper { --newtab-wallpaper: var(--wallpaper-dark9) !important; }         /* Test when searchbox is sticky */
+      }
+	  
+	  /* Dark 10 - Fuchsia (Underwave) */
+      @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", 'dark-sky-UW') {
+        --lwt-sidebar-highlight-background-color: var(--general-color-dark1) !important;  /* General color */
+        --newtab-background-color: #120f19 !important;                                    /* Newtab background color */
+        .darkWallpaper { --newtab-wallpaper: var(--wallpaper-dark10) !important; }         /* Test when searchbox is sticky */
+      }
+
+      /* Dark 11 - ultraviolet (Underwave) */
+      @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", 'starry-canyon-UW') {
+        --lwt-sidebar-highlight-background-color: var(--general-color-dark2) !important;  /* General color */
+        --newtab-background-color: #0e0c1d !important;                                    /* Newtab background color */
+        .darkWallpaper { --newtab-wallpaper: var(--wallpaper-dark11) !important; }         /* Test when searchbox is sticky */
+      }
+
+      /* Dark 12 - Blue (Underwave) */
+      @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", 'dark-mountain-UW') {
+        --lwt-sidebar-highlight-background-color: var(--general-color-dark3) !important;  /* General color */
+        --newtab-background-color: #0d121b !important;                                    /* Newtab background color */
+        .darkWallpaper { --newtab-wallpaper: var(--wallpaper-dark12) !important; }         /* Test when searchbox is sticky */
+      }
+
+      /* Dark 13 - Swamp (Underwave) */
+      @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", 'dark-fox-anniversary-UW') {
+        --newtab-wallpaper: var(--wallpaper-dark5) !important;
+        --lwt-sidebar-highlight-background-color: var(--general-color-dark5) !important;  /* General color */
+        --newtab-background-color: #002429 !important;                                    /* Newtab background color */   
+        .darkWallpaper { --newtab-wallpaper: var(--wallpaper-dark13) !important; }         /* Test when searchbox is sticky */
+      }
+
+      /* Dark 14 - Gray (Underwave) */
+      @media -moz-pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", 'dark-landscape-UW') {
+        --lwt-sidebar-highlight-background-color: var(--general-color-dark9) !important;  /* General color */
+        --newtab-background-color: #141414 !important;                                    /* Newtab background color */
+        .darkWallpaper { --newtab-wallpaper: var(--wallpaper-dark14) !important; }         /* Test when searchbox is sticky */
       }
     }
 
